@@ -1,5 +1,0 @@
-# Job scripts must keep Unix line endings (LF), also when cloned on Windows.
-# A PBS script saved with Windows line endings (CRLF) fails on MetaCentrum.
-*.sh  text eol=lf
-*.pbs text eol=lf
-*.py  text eol=lf

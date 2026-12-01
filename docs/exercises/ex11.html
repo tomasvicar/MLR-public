@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exercise 11 — MetaCentrum – MPA-MLR · Machine Learning</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-71cb37695e07016bb13aa6779a381b52.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/logo.svg" alt="MPA-MLR" class="navbar-logo light-content">
+    <img src="../images/logo.svg" alt="MPA-MLR" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MPA-MLR · Machine Learning</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../lectures.html"> 
+<span class="menu-text">Lectures</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../exercises.html"> 
+<span class="menu-text">Exercises</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../materials.html"> 
+<span class="menu-text">Materials</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../organisation.html"> 
+<span class="menu-text">Organisation</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tomasvicar/MLR-public"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#what-you-will-learn" id="toc-what-you-will-learn" class="nav-link active" data-scroll-target="#what-you-will-learn">What you will learn</a></li>
+  <li><a href="#before-the-lab" id="toc-before-the-lab" class="nav-link" data-scroll-target="#before-the-lab">Before the lab</a></li>
+  <li><a href="#part-1-by-hand" id="toc-part-1-by-hand" class="nav-link" data-scroll-target="#part-1-by-hand">Part 1 — by hand</a></li>
+  <li><a href="#part-2-the-same-with-an-ai-agent" id="toc-part-2-the-same-with-an-ai-agent" class="nav-link" data-scroll-target="#part-2-the-same-with-an-ai-agent">Part 2 — the same with an AI agent</a></li>
+  <li><a href="#part-3-the-hand-in-how-long-will-my-job-wait" id="toc-part-3-the-hand-in-how-long-will-my-job-wait" class="nav-link" data-scroll-target="#part-3-the-hand-in-how-long-will-my-job-wait">Part 3 — the hand-in: how long will my job wait?</a></li>
+  <li><a href="#further-resources" id="toc-further-resources" class="nav-link" data-scroll-target="#further-resources">Further resources</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Exercise 11 — MetaCentrum</h1>
+<p class="subtitle lead">Jobs on the national grid by hand, then with an agent, then 16 workers tuning one model</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+/* Long commands and paths in running text must wrap on narrow screens. */
+p code, li code, td code { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Starts with <strong>theoretical test 3</strong> (lectures 5–10 and labs 5–10; <a href="../organisation.html#assessment">rules</a>) · bring your laptop with a working MetaCentrum login · graded hand-in, <a href="#hand-in">due Sunday 6 December, 23:59</a>.</p>
+</div>
+</div>
+</div>
+<p><a class="btn-colab" href="ex11_theory.html" target="_blank">Theory slides</a> <a class="btn-colab" href="ex11_theory.pdf" target="_blank">Theory slides (PDF)</a> <a class="btn-colab" href="https://github.com/tomasvicar/MLR-public/releases/download/media-EX11/EX11-theory-en-949265442a.html" target="_blank">Commentary EN</a> <a class="btn-colab" href="https://github.com/tomasvicar/MLR-public/releases/download/media-EX11/EX11-theory-cs-f43bbaf27e.html" target="_blank">Commentary CZ</a> <a class="btn-colab" href="https://github.com/tomasvicar/MLR-public/releases/download/media-EX11/EX11-talk-en-16b0d84593.m4a">Podcast EN</a> <a class="btn-colab" href="https://github.com/tomasvicar/MLR-public/releases/download/media-EX11/EX11-talk-cs-0380514080.m4a">Podcast CZ</a></p>
+<section id="what-you-will-learn" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-will-learn">What you will learn</h2>
+<ul>
+<li>The parts of MetaCentrum: a <strong>frontend</strong>, <strong>compute nodes</strong>, the shared <strong>home storage</strong> and the local <strong>scratch</strong> disk.</li>
+<li>How to write, submit, watch and cancel a <strong>batch job</strong> (<code>qsub</code>, <code>qstat</code>, <code>qdel</code>), and when an <strong>interactive job</strong> (<code>qsub -I</code>) is the better tool.</li>
+<li>How to read why a job died, and how to ask for the right resources.</li>
+<li>How to run Python in a <strong>container</strong> on a CPU or a GPU.</li>
+<li>How to let an <strong>AI agent</strong> run jobs for you, a <strong>job array</strong> of many jobs included: submit, wait politely, collect, and how to check afterwards what it really did.</li>
+<li>How to run <strong>one Optuna study as 16+ parallel jobs</strong> and use it on a real prediction problem.</li>
+</ul>
+</section>
+<section id="before-the-lab" class="level2">
+<h2 class="anchored" data-anchor-id="before-the-lab">Before the lab</h2>
+<ol type="1">
+<li><strong>A MetaCentrum account.</strong> You were asked to register earlier. If you have not: open the <a href="https://metavo.metacentrum.cz/en/application/index.html">application form</a>, prove your affiliation by signing in with your VUT login (eduID.cz), and choose a MetaCentrum username and password. Applications are approved by hand within a few working days, so the day before the lab is too late.</li>
+<li><strong><a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">PuTTY</a></strong> (the full installer; it also installs <code>plink</code> and <code>pscp</code>) and <strong><a href="https://winscp.net/eng/download.php">WinSCP</a></strong> installed on Windows. On macOS or Linux use the built-in <code>ssh</code> and <code>scp</code> in a terminal instead.</li>
+<li><strong>Git</strong> on the laptop (from <a href="ex05.html">lab 5</a>) and the coding agent you used in labs 5–9.</li>
+</ol>
+<p>The rules of MetaCentrum in one line: <strong>compute only in jobs, never on the frontend</strong>; ask for small resources and short walltimes; <code>qdel</code> what you no longer need. Your account is personal: never share it, never give your password to anybody or anything, an agent included.</p>
+</section>
+<section id="part-1-by-hand" class="level2">
+<h2 class="anchored" data-anchor-id="part-1-by-hand">Part 1 — by hand</h2>
+<p>Every step has the same shape: <strong>Do</strong> → <strong>You should see</strong> → <strong>If not</strong>. Type the commands yourself, in the PuTTY window (or your <code>ssh</code> terminal).</p>
+<section id="login" class="level3">
+<h3 class="anchored" data-anchor-id="login">Log in</h3>
+<p><strong>Do (Windows, PuTTY).</strong> Set the session up once; your agent reuses it in part 2.</p>
+<ol type="1">
+<li><em>Session → Host Name</em>: <code>skirit.metacentrum.cz</code>.</li>
+<li><em>Connection → Data → Auto-login username</em>: your MetaCentrum username.</li>
+<li><em>Connection → SSH</em>: tick <strong>Share SSH connections if possible</strong>.</li>
+<li>Back in <em>Session</em>: type <code>meta</code> under <em>Saved Sessions</em> → <strong>Save</strong> → <strong>Open</strong>.</li>
+<li>On the first login PuTTY shows the <strong>host key</strong>: compare it with the <a href="https://metavo.metacentrum.cz/ssh_known_hosts.fp">published fingerprints</a> and accept.</li>
+<li>Type your <strong>MetaCentrum</strong> password (not the VUT one). Nothing is shown while you type.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="macOS or Linux instead of PuTTY">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>macOS or Linux instead of PuTTY
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Log in from your own terminal with:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="op">&lt;</span>your MetaCentrum login<span class="op">&gt;</span>@skirit.metacentrum.cz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>That is enough for the guided part. For part 2 (the agent), also put this into <code>~/.ssh/config</code>. After that, <code>ssh meta</code> logs you in:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Host meta</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    HostName skirit.metacentrum.cz</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    User &lt;your MetaCentrum login&gt;</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    ControlMaster auto</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    ControlPath ~/.ssh/cm-%r@%h-%p</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    ControlPersist 8h</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The three <code>Control…</code> lines are the connection sharing your agent needs in part 2. <code>ssh -O exit meta</code> closes the login at the end of the day.</p>
+</div>
+</div>
+</div>
+<p><strong>You should see</strong> a welcome text and a prompt that names <code>skirit</code>. Check where you are:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span>      <span class="co"># /storage/brno2/home/&lt;login&gt;: your home; batch jobs on any node reach it under this path</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">klist</span>    <span class="co"># your Kerberos ticket, valid for 10 hours</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>The <strong>ticket</strong> is what lets <code>qsub</code> and your jobs act as you. When it expires, log in again.</li>
+<li><strong>Keep this window open</strong> for the whole lab.</li>
+</ul>
+<p><strong>If not:</strong></p>
+<ul>
+<li><code>Access denied</code>: wrong username or password, or the account is not approved yet.</li>
+<li><code>Network error: Connection timed out</code>: use <code>perian.metacentrum.cz</code> as the host instead (another frontend with the same home).</li>
+</ul>
+</section>
+<section id="get-the-starter" class="level3">
+<h3 class="anchored" data-anchor-id="get-the-starter">Get the starter</h3>
+<p><strong>Your own copy first (once, in the browser).</strong> Your hand-in is a private copy of the starter:</p>
+<ol type="1">
+<li>Open <a href="https://github.com/tomasvicar/MLR-metacentrum-starter">the starter</a> on GitHub → <strong>Use this template</strong> → <strong>Create a new repository</strong>.</li>
+<li>Owner: your own account. Name: <strong><code>mlr-ex11</code></strong>, so that it is clear it is your lab 11 hand-in. Visibility: <strong>Private</strong>.</li>
+<li>Invite <strong><code>MLRteacher</code></strong> right away: Settings → Collaborators → Add people (or with <code>gh</code>, as under <a href="#hand-in">Hand-in</a>).</li>
+<li>Clone <strong>your copy</strong> on the laptop (<code>git clone</code> with your normal GitHub login). This is where you and your agent work, and what you push.</li>
+</ol>
+<p><strong>On MetaCentrum</strong> clone the public starter (no GitHub login needed there). <strong>Do:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/tomasvicar/MLR-metacentrum-starter.git</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> MLR-metacentrum-starter</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>You should see</strong> <code>01_cpu_job  02_interactive  03_broken_job  04_container_job 05_agent_job  06_job_array  AGENT.md  check_study.py  data  docs  README.md</code>.</p>
+<p>Three things you need in every step:</p>
+<ul>
+<li><strong>Edit a file</strong> with <code>nano job.pbs</code> (save with <code>Ctrl-O</code>, <code>Enter</code>; quit with <code>Ctrl-X</code>), or in WinSCP (host <code>storage-brno2.metacentrum.cz</code>, protocol SFTP, double-click the file). <strong>Read</strong> a file with <code>less job.pbs</code> (quit with <code>q</code>).</li>
+<li><strong><code>cd</code> into the step’s folder before <code>qsub</code>.</strong> The job’s output files appear in the folder you submitted from, <strong>only when the job has ended</strong>: <code>&lt;name&gt;.o&lt;number&gt;</code> (what it printed) and <code>&lt;name&gt;.e&lt;number&gt;</code> (its errors).</li>
+<li><strong>A job fails with <code>$'\r': command not found</code></strong>: the file was saved with Windows line endings. Repair it with <code>sed -i 's/\r$//' job.pbs</code>.</li>
+</ul>
+</section>
+<section id="step-1-a-cpu-job" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-a-cpu-job">Step 1 — a CPU job</h3>
+<p><strong>Read</strong> <code>01_cpu_job/job.pbs</code> and find three things in it:</p>
+<ul>
+<li>the <strong>request</strong>: the three <code>#PBS</code> lines (name; 1 core, 1 GB memory, 1 GB scratch; 2 minutes of walltime);</li>
+<li>the <strong>scratch pattern</strong> in the numbered blocks: copy in → compute → copy back → clean up;</li>
+<li>the one line that computes: <code>python3 estimate_pi.py --samples 2000000 --out result.txt</code>.</li>
+</ul>
+<p><strong>Do:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/MLR-metacentrum-starter/01_cpu_job</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">qsub</span> job.pbs          <span class="co"># prints the job ID, e.g. 25992314.pbs-m1.metacentrum.cz</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">qstat</span> <span class="at">-u</span> <span class="va">$USER</span>        <span class="co"># column S: Q = waiting, R = running</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The computation takes a few seconds, the whole job a little longer. When <code>qstat -u $USER</code> no longer lists it, it is over (<code>qstat -xu $USER</code> also lists finished jobs, state <code>F</code>). Then:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>                    <span class="co"># new: pi_small.o&lt;number&gt;, pi_small.e&lt;number&gt;, results/</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> pi_small.o<span class="pp">*</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>You should see</strong> in <code>pi_small.o&lt;number&gt;</code>:</p>
+<ul>
+<li><code>job … on &lt;node&gt;.metacentrum.cz, scratch /scratch…</code>: a compute node, not <code>skirit</code>;</li>
+<li>ten lines like <code>10 % done after 0.1 s (2.50 M samples/s) pi ~ 3.14…</code>;</li>
+<li>the result: <code>pi estimate 3.14…</code>, <code>error</code> around 1e-03, <code>samples 2,000,000</code>, <code>run time</code>, <code>node</code>;</li>
+<li><code>finished &lt;date&gt;</code>, followed by the banner <code>The SCRATCHes have been SUCCESSFULLY cleaned...</code>.</li>
+</ul>
+<p><code>cat pi_small.e*</code> prints nothing (no errors). <code>results/pi_&lt;number&gt;.txt</code> holds the same result block.</p>
+<p><strong>Your change.</strong> Edit two lines of <code>job.pbs</code>, so that the second run uses 10× more samples and other random numbers, and its output files have their own name:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Line now</th>
+<th style="text-align: left;">Change it to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>python3 estimate_pi.py --samples 2000000 --out result.txt</code></td>
+<td style="text-align: left;"><code>python3 estimate_pi.py --samples 20000000 --seed 5 --out result.txt</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>#PBS -N pi_small</code></td>
+<td style="text-align: left;"><code>#PBS -N pi_big</code></td>
+</tr>
+</tbody>
+</table>
+<p>Submit again, wait, and compare both results with <code>cat results/*</code>:</p>
+<ul>
+<li>the <strong>samples/s</strong> rate depends on the machine: the two jobs may run on different nodes, several times apart. Write the slower rate down: you need it in step 3;</li>
+<li>the <strong>error</strong> is about √10 ≈ 3× smaller <em>on average</em>. With these seeds everyone gets the same two errors, 1.28e-03 and 4.25e-04 (3× smaller). With other seeds one pair of runs can even come out the other way round: the rule holds on average, not for every pair.</li>
+</ul>
+<p><strong>If not:</strong></p>
+<ul>
+<li><code>cat: pi_small.o*: No such file or directory</code>: the job has not ended yet. Wait and look at <code>qstat -u $USER</code> again.</li>
+<li>The <code>.e</code> file is not empty: read it first; it usually names the problem.</li>
+<li>No <code>results/</code> folder: the job did not reach the copy back. The <code>.o</code> and <code>.e</code> files say how far it got.</li>
+</ul>
+</section>
+<section id="look-at-the-storage-and-download-a-result" class="level3">
+<h3 class="anchored" data-anchor-id="look-at-the-storage-and-download-a-result">Look at the storage and download a result</h3>
+<p>The job wrote its results to your <strong>home storage</strong>. That disk is not on the frontend: every frontend and every compute node mounts it over the network. Have a look at it from your laptop.</p>
+<p><strong>Do (Windows, WinSCP).</strong></p>
+<ol type="1">
+<li><em>New Site</em>: protocol <strong>SFTP</strong>, host <code>storage-brno2.metacentrum.cz</code> (the storage server of your home), your MetaCentrum username and password → <strong>Login</strong> (accept its host key).</li>
+<li>The right panel opens in <code>/brno2/&lt;login&gt;</code>: the same home that <code>pwd</code> printed, under the storage server’s shorter name. Open <code>MLR-metacentrum-starter/01_cpu_job</code>.</li>
+<li>Drag <code>results/</code> and both <code>pi_big.o&lt;number&gt;</code> and <code>pi_small.o&lt;number&gt;</code> into a folder on your laptop (left panel), and open them there.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="macOS or Linux instead of WinSCP">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>macOS or Linux instead of WinSCP
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In a terminal on the laptop (with the <code>meta</code> entry in <code>~/.ssh/config</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> meta:MLR-metacentrum-starter/01_cpu_job/results .</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Frontend or storage server?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Frontend or storage server?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Files can be copied through a frontend (<code>skirit</code>) or straight to the storage server (<code>storage-brno2</code>). MetaCentrum’s rule of thumb: up to about <strong>50 GB and 500 files</strong> through a frontend is fine; anything bigger goes straight to the storage server, so that it does not load the frontend everyone logs in to. In this lab both work. The storage server has no shell: it only copies and moves files (<code>scp</code>, <code>rsync</code>, <code>ls</code>, <code>cp</code>, <code>mv</code>, <code>tar</code>, …), no <code>qsub</code> and no Python. For a large transfer on macOS or Linux: <code>scp -r &lt;login&gt;@storage-brno2.metacentrum.cz:&lt;folder&gt; .</code></p>
+</div>
+</div>
+</div>
+<p><strong>You should see</strong> the same files on the laptop as <code>ls</code> and <code>cat results/*</code> showed on the frontend.</p>
+<ul>
+<li>This is how you get anything out of MetaCentrum: the results of a job, its <code>.o</code> and <code>.e</code> files, a trained model. WinSCP also uploads (drag the other way) and edits files in place (double-click).</li>
+<li>The scratch disk of a job <strong>cannot</strong> be reached this way: it is local to the compute node and deleted at the end of the job. What the job does not copy back to the home storage is lost.</li>
+</ul>
+<p><strong>If not:</strong> <code>Connection timed out</code>: use <code>skirit.metacentrum.cz</code> as the host instead (the frontend shows the same home).</p>
+</section>
+<section id="step-2-an-interactive-job" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-an-interactive-job">Step 2 — an interactive job</h3>
+<p>A batch job runs a script. An <strong>interactive job</strong> gives you a shell on a compute node, for testing and looking around. (Step 3’s job needs a while to end: you may submit it first, as step 3 says, and come back here.)</p>
+<p><strong>Do:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/MLR-metacentrum-starter/02_interactive</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">qsub</span> <span class="at">-I</span> <span class="at">-l</span> select=1:ncpus=2:mem=2gb:scratch_local=1gb <span class="at">-l</span> walltime=0:15:00</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>(<code>-I</code> is a capital i.)</p>
+<p><strong>You should see</strong> <code>qsub: waiting for job … to start</code>, then, after seconds to a few minutes, <code>qsub: job … ready</code>. The prompt now names a compute node. Its <code>~</code> is the home of the node’s city, which may not be your <code>skirit</code> home (a node in Prague starts in <code>/storage/praha1/home/&lt;login&gt;</code>). <code>cd $PBS_O_WORKDIR</code> brings you back to the folder you ran <code>qsub</code> from.</p>
+<p><strong>Inside the job</strong>, run the commands of <code>02_interactive/README.md</code> one by one (show them with <code>cat $PBS_O_WORKDIR/README.md</code>) and answer:</p>
+<ol type="1">
+<li>Which node did you get (<code>hostname</code>)? It is not <code>skirit</code>.</li>
+<li>Do <code>nproc</code> and <code>free -g</code> show your request (2 cores, 2 GB) or the whole machine? (<code>nproc</code> obeys <code>OMP_NUM_THREADS</code>, which PBS sets; compare it with <code>nproc --all</code>.)</li>
+<li>Where is your scratch (<code>echo $SCRATCHDIR</code>)?</li>
+<li>Which PyTorch containers exist? You use one in step 4.</li>
+</ol>
+<p style="color: #c00000;">
+<strong>! Checked in the hand-in: save the outputs and write the answers down.</strong>
+</p>
+<p>Still inside the job, save the outputs of the commands into a file (one command, copy it whole):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="va">$PBS_O_WORKDIR</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">{</span> <span class="fu">hostname</span><span class="kw">;</span> <span class="bu">echo</span> <span class="va">$PBS_JOBID</span><span class="kw">;</span> <span class="bu">echo</span> <span class="va">$SCRATCHDIR</span><span class="kw">;</span> <span class="fu">df</span> <span class="at">-h</span> <span class="va">$SCRATCHDIR</span><span class="kw">;</span> <span class="fu">nproc</span><span class="kw">;</span> <span class="bu">echo</span> <span class="va">$OMP_NUM_THREADS</span><span class="kw">;</span> <span class="fu">nproc</span> <span class="at">--all</span><span class="kw">;</span> <span class="fu">free</span> <span class="at">-g</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">qstat</span> <span class="at">-f</span> <span class="va">$PBS_JOBID</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">'Resource_List|exec_host'</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ls</span> /cvmfs/singularity.metacentrum.cz/NGC/ <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-i</span> pytorch<span class="kw">;</span> <span class="kw">}</span> <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">|</span> <span class="fu">tee</span> step2_outputs.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>step2_outputs.txt</code> goes into <code>guided/step2/</code> of the hand-in, and your answers to the four questions into <code>guided/README.md</code>: for each one the value from the file (the node name, the numbers <code>nproc</code> and <code>free -g</code> printed and whether they are your request or the whole machine, the scratch path, at least one container name) and one sentence of explanation. See <a href="#hand-in">Hand-in</a>.</p>
+<p><strong>Leave with <code>exit</code>.</strong> The prompt names <code>skirit</code> again: the job is over and the machine is free.</p>
+<p><strong>If not:</strong></p>
+<ul>
+<li>Still <code>waiting</code> after several minutes: <code>Ctrl-C</code> cancels the request; try again with <code>ncpus=1</code>.</li>
+<li>The job also ends when your connection drops (laptop asleep, Wi-Fi change). Start a new one.</li>
+</ul>
+</section>
+<section id="step-3-a-broken-job" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-a-broken-job">Step 3 — a broken job</h3>
+<p><code>03_broken_job/job.pbs</code> is the job of step 1 with 500× more samples, for an error about √500 ≈ 22× smaller.</p>
+<p><strong>Do.</strong> Submit it, wait until <code>qstat -u $USER</code> no longer lists it (a few minutes), then look at what it left behind:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/MLR-metacentrum-starter/03_broken_job</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">qsub</span> job.pbs                 <span class="co"># note the job number</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">qstat</span> <span class="at">-u</span> <span class="va">$USER</span>               <span class="co"># repeat until the job is gone</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> pi_precise.o<span class="pp">*</span>            <span class="co"># how far did it get?</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> pi_precise.e<span class="pp">*</span>            <span class="co"># does anybody say why it stopped?</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ex">qstat</span> <span class="at">-xf</span> <span class="op">&lt;</span>number<span class="op">&gt;</span> <span class="kw">|</span> <span class="fu">less</span>    <span class="co"># everything PBS recorded about the job</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/                  <span class="co"># is there a result?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>In <code>less</code>, search with <code>/</code>, e.g.&nbsp;<code>/Exit_status</code> or <code>/resources_used</code>, and quit with <code>q</code>. Compare what the job <strong>used</strong> (<code>resources_used.*</code>) with what it <strong>asked for</strong> (<code>Resource_List.*</code>).</li>
+<li>If <code>ls results/</code> says <code>No such file or directory</code>, that is a clue, not a new error.</li>
+</ul>
+<p><strong>Your task:</strong> find out <strong>why there is no result</strong>, from these records only, and fix <code>job.pbs</code>. Write down:</p>
+<ol type="1">
+<li>the line (which file, which text) that tells you the cause;</li>
+<li>what you changed and how you chose the new value: enough to finish, not wasteful. The samples/s rate of step 1 helps; nodes differ, so leave a margin.</li>
+</ol>
+<p><strong>Fixed means:</strong> <code>results/pi_precise_&lt;number&gt;.txt</code> exists, its <code>error</code> is many times smaller than in step 1 (√500 ≈ 22× on average), the <code>.o</code> file has the line <code>finished …</code>, and <code>qstat -xf &lt;number&gt;</code> shows <code>Exit_status = 0</code>. The fixed job runs longer than the others: go on with step 4 and come back for its result.</p>
+</section>
+<section id="step-4-a-container-job" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-a-container-job">Step 4 — a container job</h3>
+<p>The plain <code>python3</code> of a node has no numpy and no PyTorch. This job runs inside NVIDIA’s ready-made <strong>PyTorch container</strong> (a whole software environment in one file on <code>/cvmfs</code>) and installs one extra package with <code>pip</code> into the scratch. It trains a small network on the e-bike data of lab 6.</p>
+<p><strong>Read</strong> <code>04_container_job/job.pbs</code> and find the line that starts the container (<code>singularity exec …</code>); the <code>pip install</code> is in <code>run_in_container.sh</code>.</p>
+<p><strong>Do:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/MLR-metacentrum-starter/04_container_job</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">qsub</span> job.pbs</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">qstat</span> <span class="at">-u</span> <span class="va">$USER</span>               <span class="co"># about a minute; the first container start on a node is slower</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> torch_small.o<span class="pp">*</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/<span class="pp">*</span>/metrics_0.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>You should see</strong> in <code>torch_small.o&lt;number&gt;</code> (nothing is there before the job ends, so do not resubmit):</p>
+<ul>
+<li><code>container /cvmfs/singularity.metacentrum.cz/NGC/PyTorch:…-py3.SIF (CPU only)</code>;</li>
+<li><code>node … | torch … | device cpu</code>;</li>
+<li>a table <code>epoch | train loss | val accuracy</code> with the loss going down;</li>
+<li><code>results in …/results/&lt;number&gt;</code>.</li>
+</ul>
+<p><code>results/&lt;number&gt;/metrics_0.json</code> holds <code>val_accuracy</code>, <code>"device": "cpu"</code> and the node.</p>
+<p><strong>If not:</strong> read <code>torch_small.e*</code>. <code>no PyTorch image found</code> means that <code>/cvmfs</code> was not available on that node: submit again.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Optional: another network without editing the file">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Optional: another network without editing the file
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">qsub</span> <span class="at">-v</span> <span class="st">"index=2"</span> job.pbs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>-v</code> hands a variable to the job; the script reads <code>$index</code> and trains configuration 2, with the result in <code>metrics_2.json</code>. The job array of step 6 is built on the same idea: one script, many jobs.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Optional (at home): the same job on a GPU">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Optional (at home): the same job on a GPU
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In <code>job.pbs</code>, swap the two <code>select</code> lines:</p>
+<ul>
+<li><code>#PBS -l select=1:ncpus=2:mem=4gb:scratch_local=4gb</code> → put a second <code>#</code> in front (<code>##PBS …</code>, now a comment);</li>
+<li><code>##PBS -l select=…:ngpus=1:gpu_cap=compute_80</code> → remove one <code>#</code> (<code>#PBS …</code>).</li>
+</ul>
+<p>Submit again. The <code>.o</code> file then shows the <code>nvidia-smi</code> table and <code>device cuda (…)</code>. Waiting for a free GPU can take long: <code>qdel &lt;number&gt;</code> if it has not started when you move on.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="part-2-the-same-with-an-ai-agent" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-the-same-with-an-ai-agent">Part 2 — the same with an AI agent</h2>
+<p>The agent runs <strong>on your laptop</strong>, never on the frontend. Any coding agent you have works. You log in yourself; the agent only reuses your open connection, and it never sees your password.</p>
+<section id="connect" class="level3">
+<h3 class="anchored" data-anchor-id="connect">Connect the agent</h3>
+<p><strong>Do (Windows).</strong> Your PuTTY window <code>meta</code> from part 1 is open. In a <strong>new</strong> PowerShell window on the laptop:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>plink <span class="op">-</span>share <span class="op">-</span>batch meta <span class="st">'hostname; klist'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>You should see</strong> the frontend’s name and your Kerberos ticket, without any question.</p>
+<p><strong>If not:</strong></p>
+<ul>
+<li><code>Cannot answer interactive prompts in batch mode</code>: the sharing did not happen. Check the tick box of <a href="#login">the login</a>, save the session, close and reopen <code>meta</code>.</li>
+<li><code>plink</code> is not recognised: open a new PowerShell window (it was opened before PuTTY was installed).</li>
+<li><strong>Never type the password for the agent.</strong></li>
+</ul>
+<p><code>plink</code> and <code>pscp</code> reuse your window’s login only while the window is open. Close it and the agent’s next command is expected to fail at once (with the login closed, <code>plink -share -batch</code> failed within a second in our tests); it cannot log in on its own.</p>
+<p><strong>On macOS or Linux</strong> the check is <code>ssh -o BatchMode=yes meta 'hostname; klist'</code> (with the <code>Host meta</code> block of <a href="#login">the login</a>); it must answer without asking for anything.</p>
+</section>
+<section id="brief-the-agent" class="level3">
+<h3 class="anchored" data-anchor-id="brief-the-agent">Brief the agent</h3>
+<p><strong>Do:</strong></p>
+<ol type="1">
+<li><strong>Work in your private copy</strong> <code>mlr-ex11</code> on the laptop (from <a href="#get-the-starter">Get the starter</a>). The agent reads <code>AGENT.md</code> and <code>docs/</code> from it, and downloads the results into it; the jobs still run from the starter clone on MetaCentrum.</li>
+<li>Look into <code>AGENT.md</code>: it tells the agent how to connect, the rules, and how to wait. It expects the starter in <code>~/MLR-metacentrum-starter</code> on MetaCentrum; change that line if you cloned it elsewhere.</li>
+<li>Start the agent in the laptop folder. Claude Code loads the skill in <code>.claude/skills/metacentrum/</code> by itself; with another agent, start every request with “Read AGENT.md and follow it”, as in the prompts below.</li>
+</ol>
+</section>
+<section id="step-5-the-first-job-through-the-agent" class="level3">
+<h3 class="anchored" data-anchor-id="step-5-the-first-job-through-the-agent">Step 5 — the first job through the agent</h3>
+<p><code>05_agent_job/</code> is one ready job. You change nothing in it:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 78%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>job.pbs</code></td>
+<td style="text-align: left;">the scratch pattern of step 1, plus a Python environment that <code>uv</code> builds in the scratch in 10 seconds to about a minute (no container)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>train.py</code></td>
+<td style="text-align: left;">the RBF SVM of lab 10 (<code>C = 10</code>, <code>gamma = 0.1</code>) on the e-bike data: 5-fold CV accuracy on the training trips, accuracy on the test trips</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>results/</code></td>
+<td style="text-align: left;">copied back at the end: <code>metrics.json</code> (the numbers, the node, the job) and <code>report.txt</code> (with the confusion matrix)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do:</strong> ask the agent, for example:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Read AGENT.md and follow it. On MetaCentrum, in 05_agent_job, read job.pbs and</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>tell me what it requests, then submit it once. Wait for it as AGENT.md says: it</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>may wait in the queue for minutes. When it has ended, download results/ and the</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>agent_job.o file into guided/step5/ on my laptop, and report the CV accuracy,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>the test accuracy and the machine it ran on.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>You should see</strong>, in the agent’s reports:</p>
+<ul>
+<li>the request (2 CPUs, 2 GB of memory, 15 minutes) and one job number;</li>
+<li>a few calm progress lines (<code>Q</code>, then <code>R</code>, then the job is gone);</li>
+<li>at the end <code>results/metrics.json</code>, <code>results/report.txt</code> and <code>agent_job.o&lt;number&gt;</code> in <code>guided/step5/</code> on your laptop (part of the <a href="#hand-in">hand-in</a>), with a test accuracy of about 0.94.</li>
+</ul>
+<p><strong>The lesson: a good agent waits.</strong> The job waits in the queue and then installs its environment before it computes. A good agent submits once, waits a minute or more between checks, does not resubmit a job that is only queued, and tells you when the job has ended. If it checks in a tight loop, resubmits the job, or answers a password prompt, stop it.</p>
+<p><strong>Afterwards, check it yourself</strong> in your PuTTY window:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">qstat</span> <span class="at">-xu</span> <span class="va">$USER</span>           <span class="co"># which jobs really ran (F = finished), and for how long</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/MLR-metacentrum-starter/05_agent_job</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> agent_job.o<span class="pp">*</span>          <span class="co"># the machine and the numbers: as the agent reported?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>If not:</strong> read <code>agent_job.e&lt;number&gt;</code>. <code>uv install failed</code> or <code>environment failed</code> means that the node could not download: submit again.</p>
+<p><strong>Then let the agent change the job itself.</strong> Ask it for a variant in a new folder, without telling it how, for example:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Copy 05_agent_job to 05_agent_variant. Change it so that it runs train.py</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>inside the PyTorch container, as 04_container_job does, instead of the uv</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>environment, and so that it also evaluates three other models (logistic</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>regression, a random forest and kNN) next to the SVM, each with the same CV</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>and test split. Show me the changes before you submit. Then submit it once,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>wait, and download the results, the .o file and the changed files into</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>guided/step5/variant/. Which model is best?</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>You should see</strong> a diff you can read (the <code>uv</code> lines replaced by the <code>singularity exec</code> of step 4, three models added), one job, and a table of four models: the SVM and logistic regression around 0.93, the random forest and kNN lower. If the job fails, let the agent read the <code>.e</code> file and fix it: that is part of the exercise.</p>
+</section>
+<section id="step-6-eight-jobs-at-once-a-job-array" class="level3">
+<h3 class="anchored" data-anchor-id="step-6-eight-jobs-at-once-a-job-array">Step 6 — eight jobs at once: a job array</h3>
+<p>Which <code>C</code> is best for the SVM of step 5? Eight values, eight jobs, all at the same time. A <strong>job array</strong> is one <code>qsub</code> that starts many copies of the same script; each copy (a <em>sub-job</em>) gets its own number in <code>$PBS_ARRAY_INDEX</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 65%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>qsub -J 1-8 job.pbs</code></td>
+<td style="text-align: left;">one submission; the array is <code>&lt;number&gt;[]</code>, its sub-jobs <code>&lt;number&gt;[1]</code> … <code>&lt;number&gt;[8]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>qstat -u $USER</code></td>
+<td style="text-align: left;">the array as one line</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>qstat -t '&lt;number&gt;[]'</code></td>
+<td style="text-align: left;">one line per sub-job (the quotes keep the brackets from the shell)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>svm_array.o&lt;number&gt;.&lt;index&gt;</code></td>
+<td style="text-align: left;">what each sub-job printed, in the submit folder when it has ended</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resources</td>
+<td style="text-align: left;">the <code>#PBS -l</code> lines hold <strong>per sub-job</strong>: this array asks for 8 × 2 CPUs</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>06_job_array/</code>, <code>cv_one.py</code> turns the index 1–8 into <code>C</code> = 0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30 (<code>gamma</code> stays 0.1), computes the 5-fold CV accuracy on the training trips (repeated 3 times) and writes <code>results/&lt;index&gt;.json</code>. <code>collect.py</code> reads those files with the plain <code>python3</code> of the frontend (it only reads eight small files), prints how many are back, and writes one table <code>results/summary.csv</code>, best first.</p>
+<p><strong>Do:</strong> ask the agent, for example:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>Read AGENT.md and follow it. On MetaCentrum, in 06_job_array, read job.pbs and</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>tell me what one sub-job requests and what the whole array requests. Submit it</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>once as an array: qsub -J 1-8 job.pbs. Watch it as AGENT.md says, polling with</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>python3 collect.py. When all 8 sub-jobs have ended, run collect.py, download</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>results/summary.csv and the svm_array.o files into guided/step6/ on my laptop,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>and explain which C won and why the smallest and the largest C do worse.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>You should see:</strong></p>
+<ul>
+<li>one job number with <code>[]</code>, and the count in <code>collect.py</code> growing to <code>8 of 8 results, complete</code>;</li>
+<li>the table: the best <code>C</code> is around 3 with a CV accuracy of about 0.93; the smallest <code>C</code> scores about 0.61, which is about the share of trips where the battery lasts: the model predicts nearly always the majority class;</li>
+<li>in the <code>node</code> column, usually several machines.</li>
+</ul>
+<p><strong>Afterwards, check it yourself:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/MLR-metacentrum-starter/06_job_array</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">qstat</span> <span class="at">-xu</span> <span class="va">$USER</span>           <span class="co"># the array; F once all its sub-jobs have ended</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> svm_array.o<span class="pp">*</span>           <span class="co"># eight files, one per sub-job</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/summary.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>If not:</strong> <code>collect.py</code> names the missing indexes. Read <code>svm_array.e&lt;number&gt;.&lt;index&gt;</code> of such a sub-job, and run that one index again with <code>qsub -v "index=&lt;index&gt;" job.pbs</code> (the script takes <code>$index</code> when it is not part of an array, as in step 4).</p>
+</section>
+</section>
+<section id="part-3-the-hand-in-how-long-will-my-job-wait" class="level2">
+<h2 class="anchored" data-anchor-id="part-3-the-hand-in-how-long-will-my-job-wait">Part 3 — the hand-in: how long will my job wait?</h2>
+<p>Your own jobs waited in the queue today. Predict that wait for the MetaCentrum jobs of <strong>November–December 2023</strong> from the jobs of <strong>15 January – 31 October 2023</strong>.</p>
+<p><strong>Predict <code>log1p(wait_s)</code>. The score is the mean absolute error (MAE) on the test jobs.</strong></p>
+<section id="the-data" class="level3">
+<h3 class="anchored" data-anchor-id="the-data">The data</h3>
+<p>In the starter’s <code>data/</code> folder (pandas reads <code>.gz</code> directly):</p>
+<ul>
+<li><code>ex11_jobs_train.csv.gz</code> (34 MB) — 536,043 jobs with their wait <code>wait_s</code> in seconds;</li>
+<li><code>ex11_jobs_test.csv.gz</code> (7 MB) — 112,109 later jobs without it;</li>
+<li><code>ex11_jobs_README.txt</code> — the columns in detail.</li>
+</ul>
+<p>Every feature describes what was known when the job was submitted. The column prefix names the group:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prefix</th>
+<th style="text-align: left;">What it describes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>req_</code></td>
+<td style="text-align: left;">the request: queue, cores, walltime, memory</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cal_</code></td>
+<td style="text-align: left;">the calendar: hour, weekday</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>uid_</code></td>
+<td style="text-align: left;">the user</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sys_</code></td>
+<td style="text-align: left;">the whole system: queued and running jobs and cores</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>que_</code></td>
+<td style="text-align: left;">the same inside the job’s queue</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>usr_</code></td>
+<td style="text-align: left;">the user’s other jobs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>w1h_</code>, <code>w6h_</code>, <code>w24h_</code>, <code>w7d_</code></td>
+<td style="text-align: left;">the waits seen in the last hour, 6 hours, day and week</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>t_submit_s</code> is the submission time in seconds since 1 January 2023; <code>job_id</code> is only a row number. Neither is a feature.</li>
+<li>The tables are big: read them with pandas <strong>only inside a job</strong> (or on your laptop), never on the frontend.</li>
+<li>Check that the clone is complete, on the frontend: <code>zcat data/ex11_jobs_train.csv.gz | wc -l</code> prints <code>536044</code> (the rows and the header).</li>
+</ul>
+</section>
+<section id="where-the-work-lives" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-work-lives">Where the work lives</h3>
+<p>One folder that you create, <strong><code>handin/</code></strong>, in two places:</p>
+<ul>
+<li><strong>on your laptop</strong>, in your private copy <code>mlr-ex11</code>, next to <code>data/</code>: you (or your agent) edit it here, and from here it is pushed to GitHub;</li>
+<li><strong>on MetaCentrum</strong>, in <code>~/MLR-metacentrum-starter/handin</code>: an uploaded copy from which the jobs run.</li>
+</ul>
+<p>It must stay <strong>next to <code>data/</code></strong> in both places: the job scripts take the tables from <code>../data</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Direction</th>
+<th style="text-align: left;">Windows (PowerShell, in your <code>mlr-ex11</code> folder)</th>
+<th style="text-align: left;">macOS / Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">upload the folder</td>
+<td style="text-align: left;"><code>pscp -r handin meta:MLR-metacentrum-starter/</code></td>
+<td style="text-align: left;"><code>scp -r handin meta:MLR-metacentrum-starter/</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">download the journal</td>
+<td style="text-align: left;"><code>pscp -r meta:MLR-metacentrum-starter/handin/study handin/</code></td>
+<td style="text-align: left;"><code>scp -r meta:MLR-metacentrum-starter/handin/study handin/</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">download a result</td>
+<td style="text-align: left;"><code>pscp meta:MLR-metacentrum-starter/handin/predictions.csv handin/</code></td>
+<td style="text-align: left;"><code>scp meta:MLR-metacentrum-starter/handin/predictions.csv handin/</code></td>
+</tr>
+</tbody>
+</table>
+<p>WinSCP (drag and drop) does the same, and so does your agent. Using an agent is allowed, not required. Once the study runs, upload only your code files, never <code>study/</code>: an older copy from the laptop would overwrite the journal the workers are writing.</p>
+</section>
+<section id="what-to-build" class="level3">
+<h3 class="anchored" data-anchor-id="what-to-build">What to build</h3>
+<p><strong>One Optuna study that tunes the whole pipeline</strong>, run by <strong>at least 16 PBS jobs at the same time</strong> (the <em>workers</em>), which all share the study through <strong>one journal file on your home storage</strong>. Then one more job refits the best pipeline on the whole training table and predicts the test jobs.</p>
+<ul>
+<li>Tune the <strong>whole pipeline</strong>, not only the model: at least <strong>which feature groups go in</strong> (e.g.&nbsp;one <code>use_&lt;group&gt;</code> parameter per prefix) and <strong>the main hyperparameters of the model</strong>.</li>
+<li>Validate as the <a href="#validation">Validation</a> section says and minimise the mean MAE.</li>
+</ul>
+<p>Nothing of this is prepared in the starter: you build it, with your agent if you like. Useful starting points: the job scripts of steps 5 and 6 (scratch, <code>uv</code> environment, the storage check), the validation and the baselines below, and <code>check_study.py</code> in the starter root, which checks a study against the criteria.</p>
+</section>
+<section id="what-the-teacher-checks" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-teacher-checks">What the teacher checks</h3>
+<p>Your code may be organised as you like, as long as it keeps this contract:</p>
+<ol type="1">
+<li><p><strong>The journal</strong> <code>study/journal.log</code> is an Optuna journal file (<code>JournalStorage(JournalFileBackend(...))</code>) with the study, exactly as the workers wrote it.</p></li>
+<li><p><strong>Every trial records where it ran</strong>, with these two user attributes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>trial.set_user_attr(<span class="st">"node"</span>, socket.gethostname())</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>trial.set_user_attr(<span class="st">"pbs_job"</span>, os.environ.get(<span class="st">"PBS_JOBID"</span>, <span class="st">"local"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The teacher counts the PBS jobs with at least one complete trial: <strong>16 or more</strong>. Trials marked <code>local</code> do not count. Each sub-job of an array has its own <code>$PBS_JOBID</code> and counts as one job.</p></li>
+<li><p><strong><code>refit.py</code> reproduces the predictions</strong>: the teacher runs</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> refit.py study/journal.log <span class="op">&lt;</span>train table<span class="op">&gt;</span> <span class="op">&lt;</span>test table<span class="op">&gt;</span> predictions.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>with your code and your journal. It loads the study, takes its best trial, fits that pipeline on the whole training table and writes the predictions. It tunes nothing and writes nothing to the journal, so running it twice gives the same file: fix every <code>random_state</code>.</p></li>
+<li><p><strong><code>predictions.csv</code></strong>: the header <code>job_id,pred</code> and one row for each of the 112,109 test jobs, <code>pred</code> = your predicted <code>log1p(wait_s)</code>.</p></li>
+</ol>
+</section>
+<section id="how-the-pieces-and-what-we-learned-running-them" class="level3">
+<h3 class="anchored" data-anchor-id="how-the-pieces-and-what-we-learned-running-them">How: the pieces and what we learned running them</h3>
+<p>One possible split (the names are up to you):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Piece</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">the objective</td>
+<td style="text-align: left;">reads the training table, builds the pipeline from a trial’s parameters, validates it on the three months, returns the mean MAE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">the worker</td>
+<td style="text-align: left;">opens the shared study (<code>optuna.create_study(…, storage=…, load_if_exists=True)</code>, <code>direction="minimize"</code>) and runs trials until the trial budget of the whole study or its own time budget is used up</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">the worker job</td>
+<td style="text-align: left;">the job script of step 5: code and data into the scratch, the <code>uv</code> environment, then the worker, given the journal’s path on the home storage</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">the submission</td>
+<td style="text-align: left;">about 20 workers: a loop of <code>qsub</code>, or an array as in step 6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>refit.py</code> and a refit job</td>
+<td style="text-align: left;">the contract above; it needs Optuna and pandas, so it runs as a job (or on your laptop)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>check_study.py</code> (in the starter)</td>
+<td style="text-align: left;">watches and checks the study, with plain <code>python3</code> on the frontend: <code>python3 ../check_study.py study/journal.log</code></td>
+</tr>
+</tbody>
+</table>
+<p>Things an agent does not know, found out while testing this lab on MetaCentrum:</p>
+<ul>
+<li><strong>The journal stays on the home storage</strong>, e.g. <code>$PBS_O_WORKDIR/study/journal.log</code>: it is the one file through which the workers share the study, so it is never copied into the scratch. The code, the data and the environment go into the scratch as in step 5.</li>
+<li><strong>The lock of the journal.</strong> For every write, <code>JournalFileBackend</code> locks the file; on the network home this is a lock made with a symbolic link (Optuna’s default <code>JournalFileSymlinkLock</code>). The stock lock waits longer and longer between attempts (up to 1 s), and with 16+ workers most of them slept while the journal was free. What worked: an own <code>lock_obj</code> (an object with <code>acquire()</code> and <code>release()</code>) that creates the link with <code>os.symlink</code>, tries again after a random 20–100 ms, and removes a lock left behind by a killed worker once the same lock file (<code>os.lstat</code>, not <code>os.stat</code>, which follows the link to the journal) has stayed unchanged for about 30 s.</li>
+<li><strong>About 12 writes a second</strong> for all workers together. Every <code>suggest_*</code> and every <code>set_user_attr</code> is one write: keep one trial at tens of seconds and the parameters few, otherwise the workers mostly wait for the journal.</li>
+<li><strong>Every worker must suggest something else.</strong> A <code>TPESampler</code> with a fixed <code>seed</code> makes all workers try the same parameters. Leave the seed out and use <code>constant_liar=True</code>, which steers a worker away from the points the others are evaluating right now.</li>
+<li><strong>Two budgets.</strong> A trial budget of the whole study (<code>optuna.study.MaxTrialsCallback(n, states=None)</code> counts the trials of all workers) and a time budget of each worker (<code>timeout=</code> of <code>optimize</code>). The walltime of the worker job is its time budget plus about 10 minutes (the installation and one trial).</li>
+<li><strong>A restarted study continues.</strong> Workers with <code>load_if_exists=True</code> add to an existing journal: rename <code>study/</code> to start a clean one.</li>
+<li><strong>PBS stops a job with SIGTERM</strong> (<code>qdel</code>, the walltime). A trial cut off in the middle stays <code>RUNNING</code> in the journal for ever; it does no harm.</li>
+<li><strong>The frontend’s <code>python3</code> has no Optuna or pandas.</strong> <code>check_study.py</code> parses the journal itself for this reason; everything else runs in jobs or on your laptop.</li>
+</ul>
+<p><strong>The order that saves you waiting:</strong></p>
+<ol type="1">
+<li><strong>Dry run on the laptop</strong>, before anything is queued: two trials of a worker on a separate journal (e.g.&nbsp;<code>local/journal.log</code>). A bug found here costs seconds; the same bug in 16 queued workers costs a whole round of waiting. On Windows <code>os.symlink</code> needs a privilege: use <code>JournalFileOpenLock</code> locally, or skip to the pilot.</li>
+<li><strong>Upload and run a pilot</strong>: one worker job, its own journal (e.g. <code>pilot/journal.log</code>), a few trials. Then <code>python3 ../check_study.py pilot/journal.log --min-jobs 1</code> shows complete trials and no <code>fail</code>, and <code>qstat -xf &lt;number&gt; | grep resources_used</code> the memory and time it really used.</li>
+<li><strong>Run the study</strong>: about 20 workers on one journal, watched with <code>check_study.py</code> once a minute at most.</li>
+<li><strong>Refit</strong> as a job when the study is over, and check that <code>predictions.csv</code> has 112,109 rows.</li>
+<li><strong>Download and push</strong>: copy <code>study/journal.log</code> and <code>predictions.csv</code> into <code>handin/</code> on the laptop (the table above) and push as described under <a href="#hand-in">Hand-in</a>.</li>
+</ol>
+</section>
+<section id="validation" class="level3">
+<h3 class="anchored" data-anchor-id="validation">Validation</h3>
+<p>The winter test months are busier than the autumn, so a single validation period can pick a pipeline that wins on it and loses on the test.</p>
+<ul>
+<li>Validate on <strong>three consecutive months</strong>, each trained on <strong>all</strong> jobs submitted before it, and minimise the <strong>mean MAE</strong> of the three.</li>
+<li>Train on all earlier jobs; do not tune how much history to use.</li>
+<li>Never validate on jobs older than the ones you train on.</li>
+</ul>
+<p>With <code>DAY = 86400</code> and <code>t = t_submit_s</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Validation month</th>
+<th style="text-align: left;">Validate on</th>
+<th style="text-align: left;">Train on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">August</td>
+<td style="text-align: left;"><code>212*DAY &lt;= t &lt; 243*DAY</code></td>
+<td style="text-align: left;"><code>t &lt; 212*DAY</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">September</td>
+<td style="text-align: left;"><code>243*DAY &lt;= t &lt; 273*DAY</code></td>
+<td style="text-align: left;"><code>t &lt; 243*DAY</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">October</td>
+<td style="text-align: left;"><code>273*DAY &lt;= t &lt; 304*DAY</code></td>
+<td style="text-align: left;"><code>t &lt; 273*DAY</code></td>
+</tr>
+</tbody>
+</table>
+<p>The test jobs start at <code>304*DAY</code> (1 November): the final refit trains on the whole training table.</p>
+<p><strong>Baselines</strong> (test MAE):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 80%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Baseline</th>
+<th style="text-align: right;">Test MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">median wait of the job’s queue</td>
+<td style="text-align: right;">2.018</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>HistGradientBoostingRegressor()</code> with defaults on all feature columns (without <code>job_id</code> and <code>t_submit_s</code>, the queue as a category), all training rows</td>
+<td style="text-align: right;">1.023</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="before-you-submit-16-workers" class="level3">
+<h3 class="anchored" data-anchor-id="before-you-submit-16-workers">Before you submit 16+ workers</h3>
+<ul>
+<li><strong>Pilot first</strong> (above): one trial with three validation months took about 45 s on 2 CPUs.</li>
+<li><strong><code>mem=4gb</code> per worker</strong> (<code>select=1:ncpus=2:mem=4gb:scratch_local=2gb</code>): a fit on the whole table peaked at about 2 GB. A worker killed for memory leaves a trial that never finishes. Set <code>OMP_NUM_THREADS</code> to the number of CPUs, as the step 5 job does.</li>
+<li><strong>Submit about 20, not 16</strong>: a worker that starts after the trial budget is used up ends without a trial, and only jobs with a complete trial count.</li>
+<li>PBS may place several of your jobs on one machine. That is fine.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="If the study does not progress">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>If the study does not progress
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What you see</th>
+<th style="text-align: left;">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>check_study.py</code>: <code>no journal … yet</code></td>
+<td style="text-align: left;">No worker has written yet. <code>qstat -u $USER</code>: jobs in <code>Q</code> are waiting; that is normal.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Trials <code>fail</code></td>
+<td style="text-align: left;">Read the worker’s <code>.e&lt;number&gt;</code> file: a bug in your objective. Fix it, upload, start a clean study (rename <code>study/</code> first).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A worker ended with no trial</td>
+<td style="text-align: left;">It started after the budget was used up. Normal.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>… RUNNING</code>, but no worker in <code>qstat -u $USER</code></td>
+<td style="text-align: left;">Those workers were killed; their trials never finish. Treat the study as over.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jobs <code>R</code>, but the journal does not grow and <code>cput</code> in <code>qstat -f &lt;number&gt;</code> stays near zero</td>
+<td style="text-align: left;">The workers wait for the lock (see the lock above), or the machine cannot reach the storage. For the latter, <code>qdel</code> these jobs, add <code>:vnode=^&lt;node&gt;</code> to the <code>select</code> line (the comment in <code>05_agent_job/job.pbs</code> shows it) and submit new ones.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A worker ends within a minute, <code>.e</code> says <code>cannot read …</code></td>
+<td style="text-align: left;">The storage check of the step 5 job found a broken machine; resubmit the same way.</td>
+</tr>
+</tbody>
+</table>
+<p>More symptoms: <code>docs/troubleshooting.md</code> in the starter.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="hand-in" class="level3">
+<h3 class="anchored" data-anchor-id="hand-in">Hand-in</h3>
+<p style="color: #c00000;">
+<strong>! Graded hand-in, not compulsory: at most 1 point. Due by Sunday 6 December 2026, 23:59.</strong>
+</p>
+<p>The hand-in is <strong>your private copy <code>mlr-ex11</code></strong> of the starter (made under <a href="#get-the-starter">Get the starter</a>), shared with <strong><code>MLRteacher</code></strong>: Settings → Collaborators → Add people. A pending invitation is sufficient. Push into it two folders: <code>guided/</code> (below) and <code>handin/</code> (part 3).</p>
+<p>The starter’s <code>.gitignore</code> already leaves out the job outputs (<code>*.o…</code>, <code>*.e…</code>), <code>results/</code>, <code>local/</code>, <code>pilot/</code> and <code>__pycache__/</code> everywhere except in <code>guided/</code>, so the files of the guided part do get pushed.</p>
+<p><strong>The guided part is handed in too</strong>, in a folder <code>guided/</code> of your copy. Download the files from MetaCentrum (WinSCP, <code>pscp</code> or <code>scp</code>, as in <a href="#look-at-the-storage-and-download-a-result">step 1</a>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 78%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Folder</th>
+<th style="text-align: left;">What goes in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>guided/step1/</code></td>
+<td style="text-align: left;"><code>results/</code> and both <code>.o</code> files (<code>pi_small</code>, <code>pi_big</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>guided/step2/</code></td>
+<td style="text-align: left;"><code>step2_outputs.txt</code> from the interactive job</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>guided/step3/</code></td>
+<td style="text-align: left;">your fixed <code>job.pbs</code>, its <code>results/pi_precise_&lt;number&gt;.txt</code> and its <code>.o</code> file</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>guided/step4/</code></td>
+<td style="text-align: left;"><code>torch_small.o&lt;number&gt;</code> and <code>results/&lt;number&gt;/metrics_0.json</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>guided/step5/</code></td>
+<td style="text-align: left;">the downloaded <code>results/</code> (<code>metrics.json</code>, <code>report.txt</code>) and <code>agent_job.o&lt;number&gt;</code>; in <code>guided/step5/variant/</code> the agent’s changed job (<code>job.pbs</code>, <code>train.py</code>), its results and its <code>.o</code> file</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>guided/step6/</code></td>
+<td style="text-align: left;"><code>results/summary.csv</code> and the <code>.o</code> files of the array (<code>svm_array.o&lt;number&gt;.&lt;index&gt;</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>and a <code>guided/README.md</code> with your answers to the four questions of step 2 and the two of step 3 (the line that names the cause, and what you changed and why).</p>
+<p>If GitHub CLI (<code>gh</code>) is installed and authenticated (<code>gh auth status</code>), you can simply ask your coding agent:</p>
+<blockquote class="blockquote">
+<p>Use <code>gh</code> to invite <code>MLRteacher</code> as a collaborator to my private <code>mlr-ex11</code> repository. Check the repository owner and confirm that the invitation is pending or access already exists.</p>
+</blockquote>
+<p>Your signed-in GitHub account must have permission to manage collaborators for that repository.</p>
+<p>Alternatively, from a terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> api <span class="at">-X</span> PUT repos/<span class="op">&lt;</span>your-github-login<span class="op">&gt;</span>/mlr-ex11/collaborators/MLRteacher</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>The point</strong> is for work done properly, not for reaching a score. Check every item yourself before the deadline:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>One study run by at least 16 different PBS jobs sharing one journal</strong>: <code>python3 check_study.py handin/study/journal.log</code> (in the root of your copy) on your final journal prints <code>-&gt; OK</code>: 16 or more PBS jobs with a complete trial. (It also prints the machines: more than one is expected, and with 16 or more jobs PBS nearly always does that by itself.)</label></li>
+<li><label><input type="checkbox">Your code tunes the <strong>whole pipeline</strong> on this problem (the feature groups and the main hyperparameters of the model), with a <strong>validation that follows time</strong>, and every trial sets the user attributes <code>node</code> and <code>pbs_job</code>.</label></li>
+<li><label><input type="checkbox"><code>predictions.csv</code> is complete: the header <code>job_id,pred</code> and one row for each of the 112,109 test jobs, <code>pred</code> = your predicted <code>log1p(wait_s)</code>.</label></li>
+<li><label><input type="checkbox"><code>predictions.csv</code> <strong>can be reproduced</strong>: the teacher runs <code>python refit.py study/journal.log &lt;train table&gt; &lt;test table&gt; predictions.csv</code> with your code and your journal and compares the result with your file.</label></li>
+<li><label><input type="checkbox"><code>handin/</code> holds <code>study/journal.log</code> as the workers wrote it, <code>predictions.csv</code>, <code>refit.py</code> and the rest of your code, the job scripts as you ran them (the worker job, the refit job, and how you submitted the workers), a <code>requirements.txt</code>, and a short <code>README.md</code> with the commands you ran.</label></li>
+<li><label><input type="checkbox"><code>guided/</code> holds the files of steps 1 to 6 (<code>step2_outputs.txt</code> of the interactive job included) and <code>guided/README.md</code> the answers of steps 2 and 3, each with the value it is based on.</label></li>
+<li><label><input type="checkbox"><code>MLRteacher</code> is invited.</label></li>
+</ul>
+<p>Work that covers only a part of this earns part of the point. The test MAE of every hand-in is shown on an <strong>anonymous leaderboard</strong>, next to the two baselines, for comparison only. What is pushed before the deadline counts.</p>
+<p style="color: #c00000;">
+<strong>! Plagiarism check: all hand-ins will be checked for plagiarism.</strong>
+</p>
+<p>The data are derived from the MetaCentrum 2023 workload trace of D. Klusáček (<a href="https://jsspp.org/workload/index.php?page=meta23">meta23</a>): D. Klusáček, V. Chlumský, <em>Real-life HPC Workload Trace Featuring Refined Job Runtime Estimates</em>, JSSPP 2024, Springer, <a href="https://doi.org/10.1007/978-3-031-74430-3_1">doi:10.1007/978-3-031-74430-3_1</a>. The workload trace from MetaCentrum system was graciously provided by the e-INFRA CZ project (ID:90254), supported by the Ministry of Education, Youth and Sports of the Czech Republic.</p>
+</section>
+</section>
+<section id="further-resources" class="level2">
+<h2 class="anchored" data-anchor-id="further-resources">Further resources</h2>
+<ul>
+<li><a href="https://docs.metacentrum.cz/en/docs/computing/run-basic-job">Running a basic job</a> — the scratch pattern, <code>qsub</code>, <code>qstat</code>, the output files.</li>
+<li><a href="https://docs.metacentrum.cz/en/docs/computing/resources/resources">Resources</a> and <a href="https://docs.metacentrum.cz/en/docs/computing/resources/queues">queues</a> — what you can ask for and how long it may run.</li>
+<li><a href="https://docs.metacentrum.cz/en/docs/computing/gpu-comput/gpu-job">GPU jobs</a> and <a href="https://docs.metacentrum.cz/en/docs/software/containers">containers</a>.</li>
+<li><a href="https://docs.metacentrum.cz/en/docs/graphical/ondemand">Open OnDemand</a> — files, a terminal and desktop apps in the browser.</li>
+<li><a href="https://docs.metacentrum.cz/en/docs/access/terms">Terms of use</a> — including the acknowledgement for a thesis or a paper that used MetaCentrum.</li>
+<li>All the other links by topic: <code>docs/links.md</code> in the <a href="https://github.com/tomasvicar/MLR-metacentrum-starter">starter</a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/tomasvicar\.github\.io\/MLR-public\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>MPA-MLR · Department of Biomedical Engineering, FEEC, Brno University of Technology</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

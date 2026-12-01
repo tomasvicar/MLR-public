@@ -1,0 +1,3 @@
+# Installed by uv into the job's scratch (see job.pbs).
+scikit-learn
+pandas

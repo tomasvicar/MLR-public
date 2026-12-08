@@ -9,7 +9,8 @@ audio. Reproducible: every random draw comes from the generator `rng` (or the
 `seed`) given by the caller.
 
 For the notebook: N, FS, elf_ecg, make_dataset, score, score_many,
-score_title, play, plot_ecg. Names with a leading underscore are internals.
+score_title, play, qr, link, plot_ecg. Names with a leading underscore are
+internals.
 
     python elf.py            # self-check: scores of real and sick records
 """
@@ -199,6 +200,46 @@ def play(x, melody=True, sr=8000):
         tone = np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt)
         audio[s:s + len(tt)] += tone * np.exp(-tt * 12)
     return Audio(audio / (np.abs(audio).max() + 1e-9) * 0.8, rate=sr, normalize=False)
+
+
+# ---------------------------------------------------------------- phone player
+PLAYER = "https://tomasvicar.github.io/MLR-public/apps/elf/"
+_B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+
+
+def link(x):
+    """Link to the phone player with the record packed into it.
+
+    The link carries what `play` uses, the detected R peaks and their notes,
+    plus the result of `score` and a coarse trace of 256 points for the
+    drawing. Format of the part after #: 1.<length>.<valid>.<beats>.<trace>,
+    6 bits per character.
+    """
+    x = np.nan_to_num(np.asarray(x, float))[:4095]
+    pk = _detect_r(x)[:60]
+    notes = np.clip(_decode_pitch(x, pk), 36, 96) - 36
+    beats = "".join(_B64[p >> 6] + _B64[p & 63] + _B64[m] for p, m in zip(pk, notes))
+    lo, hi = x.min(), x.max()
+    dev = np.abs(x - np.median(x))
+    extremes = [part[np.argmax(dev[part])] for part in np.array_split(np.arange(len(x)), 256)]
+    trace = "".join(_B64[int(round(63 * (x[i] - lo) / (hi - lo + 1e-12)))] for i in extremes)
+    n = len(x)
+    return f"{PLAYER}#1.{_B64[n >> 6]}{_B64[n & 63]}.{_B64[int(score(x)['valid'])]}.{beats}.{trace}"
+
+
+def qr(x):
+    """QR code of `link(x)` as an image: scan it with a phone camera to play the record there."""
+    try:
+        import qrcode
+    except ImportError:                                   # not preinstalled in Colab
+        import subprocess
+        import sys
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "qrcode"], check=True)
+        import qrcode
+    code = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_L, box_size=4, border=4)
+    code.add_data(link(x))
+    code.make(fit=True)
+    return code.make_image().get_image()
 
 
 # ---------------------------------------------------------------- plots

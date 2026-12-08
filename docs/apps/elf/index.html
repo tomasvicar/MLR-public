@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12251a">
+<title>Elf ECG player</title>
+<style>
+  :root {
+    --bg: #f6f7f4; --card: #ffffff; --ink: #17251c; --muted: #5d6b62; --line: #dfe4dd;
+    --accent: #2f7d4f; --accent-ink: #ffffff; --danger: #a3251f;
+    --stage: #0d1410; --trace: #7be29c; --grid: #1d2b22; --star: #f2c14e; --cursor: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 12px)
+             calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 12px);
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header h1 { font-size: 20px; margin: 0 0 2px; }
+  p.sub { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  #status {
+    font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 10px; margin-bottom: 12px; word-break: break-word;
+  }
+  #status.err { color: var(--danger); border-color: #ecc8c6; }
+  #status b.ok { color: var(--accent); }
+  #status b.bad { color: var(--danger); }
+  .stage { width: 100%; aspect-ratio: 16 / 9; max-height: 60vh; background: var(--stage); border-radius: 14px; overflow: hidden; }
+  .stage canvas { width: 100%; height: 100%; display: block; }
+  [hidden] { display: none !important; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  button {
+    font: inherit; flex: 1 1 130px; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); min-height: 48px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--star); outline-offset: 2px; }
+  #notes { font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace; color: var(--muted); word-spacing: 4px; margin: 0 0 12px; }
+  .help { font-size: 13px; color: var(--muted); }
+  .help code { background: #e7ece6; padding: 1px 5px; border-radius: 4px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Elf ECG player</h1>
+    <p class="sub">MPA-MLR · lab 12 · every heartbeat is a tree, the rhythm is a song</p>
+  </header>
+
+  <div id="status">Reading the record…</div>
+
+  <div id="player" hidden>
+    <div class="stage"><canvas id="ecg" aria-label="The elf ECG record"></canvas></div>
+    <div class="controls">
+      <button id="song" class="primary" type="button">▶ Play the song</button>
+      <button id="beep" type="button">▶ Monitor beep</button>
+    </div>
+    <p id="notes"></p>
+    <p class="help">The song reads the pitch of every beep from the height of its tree.
+      No sound on an iPhone? Turn off silent mode.</p>
+  </div>
+
+  <p class="help" id="about">This page plays an elf ECG that is packed into its link.
+    In the lab 12 notebook, <code>elf.qr(x)</code> makes a QR code of any record, real or generated
+    by your model; scan it with the phone camera. <a id="demo" href="#">Play an example elf</a>.</p>
+</div>
+
+<script>
+"use strict";
+// The link carries, after #:  1.<length>.<valid>.<beats>.<trace>  with 6 bits per character
+// (exercises/data/ex12/elf.py, function link). Beats: 2 characters position + 1 character MIDI note - 36.
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const FS = 250;                                   // sampling frequency of the record [Hz]
+const NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const DEMO = "1.gA.B.CKcD8cFtcJNcK9cMtcQQcSEfT1YWdaXXca7c.JKJKKJKKKKKKLQFiu2pgQTTLLLOQHir4skHTTPMOPSQhr4wjHTUQOOOOOOMOOOOMNMNOPRQhr5wjGTTQMMMRQgp3viFSTQKLLQLgo2thERSKKKKJJJKKJKJJJJJIIJJbgs1jbJQLIJIJMCkt_vlAPQKIIJLJXdnhZERRJJJJJJJJKKKPLcjwpdFLdl2wjcRTQMLMLMLMMMMMMMMMMMQSGlr5siIUUPOOOMOOOOOOOOOOOOMMMOMMMMMMMMMLMMML";
+
+const $ = id => document.getElementById(id);
+const canvas = $("ecg");
+let record = null, audio = null, source = null, startedAt = null, frame = 0;
+
+function parse(hash) {
+  const parts = hash.replace(/^#/, "").split(".");
+  if (parts.length !== 5 || parts[0] !== "1") return null;
+  const value = c => { const v = ALPHABET.indexOf(c); if (v < 0) throw new Error("bad character"); return v; };
+  try {
+    const [, len, flag, beatText, traceText] = parts;
+    if (len.length !== 2 || flag.length !== 1 || beatText.length % 3 || !traceText.length) return null;
+    const n = value(len[0]) * 64 + value(len[1]);
+    const beats = [];
+    for (let i = 0; i < beatText.length; i += 3)
+      beats.push({ pos: value(beatText[i]) * 64 + value(beatText[i + 1]), midi: value(beatText[i + 2]) + 36 });
+    return { n, valid: value(flag) === 1, beats, trace: [...traceText].map(value) };
+  } catch { return null; }
+}
+
+function noteName(midi) { return NAMES[midi % 12] + (Math.floor(midi / 12) - 1); }
+
+function draw(cursor) {
+  const ratio = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.round(w * ratio)) { canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio); }
+  const g = canvas.getContext("2d"), css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  g.setTransform(ratio, 0, 0, ratio, 0, 0);
+  g.clearRect(0, 0, w, h);
+  const top = 40, bottom = h - 12, X = s => s / record.n * w, Y = v => bottom - v / 63 * (bottom - top);
+  g.strokeStyle = css("--grid"); g.lineWidth = 1;
+  for (let s = 0; s <= record.n; s += FS) { g.beginPath(); g.moveTo(X(s), 0); g.lineTo(X(s), h); g.stroke(); }   // one line per second
+  g.strokeStyle = css("--trace"); g.lineWidth = 1.6; g.lineJoin = "round"; g.beginPath();
+  record.trace.forEach((v, i) => { const x = (i + 0.5) / record.trace.length * w; i ? g.lineTo(x, Y(v)) : g.moveTo(x, Y(v)); });
+  g.stroke();
+  g.fillStyle = css("--star"); g.font = "11px ui-monospace, Menlo, Consolas, monospace"; g.textAlign = "center";
+  let last = -99, row = 0;                              // labels of close beats alternate between two rows
+  for (const b of record.beats) {
+    const x = Math.min(Math.max(X(b.pos), 12), w - 12);
+    row = x - last < 24 ? 1 - row : 0;
+    g.fillText(noteName(b.midi), x, 14 + 13 * row);
+    last = x;
+  }
+  if (cursor !== null) {
+    g.strokeStyle = css("--cursor"); g.lineWidth = 2; g.beginPath(); g.moveTo(X(cursor), 0); g.lineTo(X(cursor), h); g.stroke();
+  }
+}
+
+// The same sound as elf.play: at every R peak a 0.18 s tone with one overtone and an exponential decay.
+function render(melody) {
+  const sr = audio.sampleRate, total = Math.round((record.n / FS + 0.3) * sr), tone = Math.round(0.18 * sr);
+  const buffer = audio.createBuffer(1, total, sr), data = buffer.getChannelData(0);
+  for (const b of record.beats) {
+    const midi = melody ? Math.min(Math.max(b.midi, 36), 96) : 81, f = 440 * 2 ** ((midi - 69) / 12);
+    const start = Math.round(b.pos / FS * sr);
+    for (let i = 0; i < tone && start + i < total; i++) {
+      const t = i / sr;
+      data[start + i] += (Math.sin(2 * Math.PI * f * t) + 0.3 * Math.sin(4 * Math.PI * f * t)) * Math.exp(-12 * t);
+    }
+  }
+  let peak = 1e-9;
+  for (let i = 0; i < total; i++) peak = Math.max(peak, Math.abs(data[i]));
+  for (let i = 0; i < total; i++) data[i] *= 0.8 / peak;
+  return buffer;
+}
+
+function stop() {
+  if (source) { source.onended = null; try { source.stop(); } catch {} source = null; }
+  cancelAnimationFrame(frame); startedAt = null;
+}
+
+async function play(melody) {
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  await audio.resume();
+  stop();
+  source = audio.createBufferSource();
+  source.buffer = render(melody);
+  source.connect(audio.destination);
+  source.onended = () => { stop(); draw(null); };
+  startedAt = audio.currentTime;
+  source.start();
+  const tick = () => {
+    if (startedAt === null) return;
+    draw(Math.min((audio.currentTime - startedAt) * FS, record.n));
+    frame = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function load() {
+  stop();
+  record = parse(location.hash);
+  const status = $("status");
+  $("player").hidden = !record;
+  status.classList.toggle("err", !record && location.hash.length > 1);
+  if (!record) {
+    status.textContent = location.hash.length > 1
+      ? "This link does not hold a readable elf record. Make a new QR code with elf.qr(x)."
+      : "No record in the link yet.";
+    return;
+  }
+  const beats = record.beats.length;
+  status.innerHTML = `${beats} beat${beats === 1 ? "" : "s"} · ` + (record.valid
+    ? '<b class="ok">valid record ✓</b>'
+    : '<b class="bad">not a valid record</b> (trees, 12 beats in rhythm and the melody must all pass)');
+  $("notes").textContent = beats ? "notes: " + record.beats.map(b => noteName(b.midi)).join(" ") : "no beats detected";
+  draw(null);
+}
+
+$("song").addEventListener("click", () => play(true));
+$("beep").addEventListener("click", () => play(false));
+$("demo").href = "#" + DEMO;
+window.addEventListener("hashchange", load);
+window.addEventListener("resize", () => { if (record) draw(null); });
+load();
+</script>
+</body>
+</html>
